@@ -1,0 +1,74 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-openmeteo-air-quality"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Open-Meteo air quality subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-openmeteo-air-quality"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "openmeteo.air_quality/list",
+  "openmeteo.air_quality/get",
+  "openmeteo.air_quality/schema",
+  "health/check",
+]
+subject_kinds = ["openmeteo.air_quality"]
+
+[[env]]
+key = "OPENMETEO_AIR_QUALITY_LATITUDE"
+description = "Optional WGS84 latitude. Defaults to 40.7128."
+required = false
+
+[[env]]
+key = "OPENMETEO_AIR_QUALITY_LONGITUDE"
+description = "Optional WGS84 longitude. Defaults to -74.006."
+required = false
+
+[[env]]
+key = "OPENMETEO_AIR_QUALITY_LOCATION_NAME"
+description = "Optional display name for the configured coordinate. Defaults to New York City."
+required = false
+
+[[env]]
+key = "OPENMETEO_AIR_QUALITY_TIMEZONE"
+description = "Optional Open-Meteo timezone. Defaults to UTC."
+required = false
+
+[[env]]
+key = "OPENMETEO_AIR_QUALITY_HOURLY"
+description = "Optional comma-separated hourly variables. Defaults to PM, gases, ozone, and US AQI."
+required = false
+
+[[env]]
+key = "OPENMETEO_AIR_QUALITY_FORECAST_DAYS"
+description = "Optional forecast days from 1 to 7. Defaults to 1."
+required = false
+
+[[env]]
+key = "OPENMETEO_AIR_QUALITY_MIN_US_AQI"
+description = "Optional local minimum US AQI filter after fetch."
+required = false
+
+[[env]]
+key = "OPENMETEO_AIR_QUALITY_API_URL"
+description = "Optional API base URL. Defaults to https://air-quality-api.open-meteo.com/v1."
+required = false
+
+[[env]]
+key = "OPENMETEO_AIR_QUALITY_LOCAL_QUERY"
+description = "Optional local text query applied to hourly records after fetch."
+required = false
+
+[[env]]
+key = "OPENMETEO_AIR_QUALITY_LIMIT"
+description = "Optional maximum hourly record count from 1 to 168. Defaults to 24."
+required = false
